@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Still Counting: help and support</title>
+<meta name="description" content="Help and support for Still Counting, a simple day counter for iPhone.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<canvas id="bloom" width="384" height="384" aria-hidden="true"></canvas>
+<h1>Still Counting</h1>
+<p class="lead">A simple day counter for iPhone, for quitting something, keeping something up, or anything else you want to count.</p>
+
+<h2>Contact</h2>
+<p>For a question, a problem or an idea, email <a href="mailto:jdmorrison132@gmail.com">jdmorrison132@gmail.com</a>.</p>
+
+<h2>My tracker has no check-in button</h2>
+<p>It's set to count by itself, which adds a day at midnight. To check in instead, open the tracker, tap Edit and choose “Counts when I check in”. Your streak carries over.</p>
+
+<h2>I need to start over</h2>
+<p>If the tracker counts by itself, hold it on the home screen and choose Start over. Your earlier days are kept under past runs. A tracker you check in on starts again by itself after a missed day.</p>
+
+<h2>How do I add the widget?</h2>
+<p>Hold an empty spot on your Home Screen, tap Edit, then Add Widget, and search for Still Counting. To choose which tracker it shows, hold the widget and tap Edit Widget.</p>
+
+<h2>Can I move my trackers to a new iPhone?</h2>
+<p>Yes. They're included when you back up your iPhone and restore the backup to the new one.</p>
+
+<h2>Getting help with quitting</h2>
+<p>Still Counting keeps count, but it isn't medical advice or treatment. If you drink heavily, talk to a doctor before you stop, because stopping suddenly can be dangerous. In the US, SAMHSA's free, confidential helpline is open all day, every day at <a href="tel:18006624357">1-800-662-4357</a>.</p>
+
+<footer><a href="privacy.html">Privacy policy</a></footer>
+</main>
+<script>
+// The app's own pattern: one dot for each day.
+const c = document.getElementById('bloom'), g = c.getContext('2d'), total = 90, done = 61;
+for (let i = 0; i < total; i++) {
+  const r = Math.sqrt((i + .5) / total) * 176, a = i * Math.PI * (3 - Math.sqrt(5)) - Math.PI / 2;
+  g.fillStyle = i === done - 1 ? '#f1f4fc' : '#a5affb';
+  g.globalAlpha = i < done ? (i === done - 1 ? 1 : .55 + .45 * i / done) : .28;
+  g.beginPath(); g.arc(192 + r * Math.cos(a), 192 + r * Math.sin(a), i < done ? 11 : 7, 0, 7); g.fill();
+}
+</script>
+</body>
+</html>
